@@ -29,6 +29,7 @@ import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies.inde
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies.$slug'
 import { Route as CategorySplatRouteImport } from './routes/category.$'
 import { Route as NavodyIndexRouteImport } from './routes/navody.index'
+import { Route as NavodyGoogleTagManagerRouteImport } from './routes/navody.google-tag-manager'
 import { Route as NavodyJakNasdiletMetaBusinessManagerRouteImport } from './routes/navody.jak-nasdilet-meta-business-manager'
 import { Route as NavodyJakNasdiletPristupGoogleAdsRouteImport } from './routes/navody.jak-nasdilet-pristup-google-ads'
 import { Route as NavodyJakNasdiletPristupGoogleMerchantCenterRouteImport } from './routes/navody.jak-nasdilet-pristup-google-merchant-center'
@@ -146,6 +147,11 @@ const NavodyIndexRoute = NavodyIndexRouteImport.update({
   path: '/navody/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NavodyGoogleTagManagerRoute = NavodyGoogleTagManagerRouteImport.update({
+  id: '/navody/google-tag-manager',
+  path: '/navody/google-tag-manager',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NavodyJakNasdiletMetaBusinessManagerRoute =
   NavodyJakNasdiletMetaBusinessManagerRouteImport.update({
     id: '/navody/jak-nasdilet-meta-business-manager',
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/blog/cena-tvorby-webu': typeof BlogCenaTvorbyWebuRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/navody/google-tag-manager': typeof NavodyGoogleTagManagerRoute
   '/navody/jak-nasdilet-meta-business-manager': typeof NavodyJakNasdiletMetaBusinessManagerRoute
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
@@ -274,6 +281,7 @@ export interface FileRoutesByTo {
   '/blog/cena-tvorby-webu': typeof BlogCenaTvorbyWebuRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/navody/google-tag-manager': typeof NavodyGoogleTagManagerRoute
   '/navody/jak-nasdilet-meta-business-manager': typeof NavodyJakNasdiletMetaBusinessManagerRoute
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/blog/cena-tvorby-webu': typeof BlogCenaTvorbyWebuRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/navody/google-tag-manager': typeof NavodyGoogleTagManagerRoute
   '/navody/jak-nasdilet-meta-business-manager': typeof NavodyJakNasdiletMetaBusinessManagerRoute
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/blog/cena-tvorby-webu'
     | '/case-studies/$slug'
     | '/category/$'
+    | '/navody/google-tag-manager'
     | '/navody/jak-nasdilet-meta-business-manager'
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
@@ -382,6 +392,7 @@ export interface FileRouteTypes {
     | '/blog/cena-tvorby-webu'
     | '/case-studies/$slug'
     | '/category/$'
+    | '/navody/google-tag-manager'
     | '/navody/jak-nasdilet-meta-business-manager'
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/blog/cena-tvorby-webu'
     | '/case-studies/$slug'
     | '/category/$'
+    | '/navody/google-tag-manager'
     | '/navody/jak-nasdilet-meta-business-manager'
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
@@ -452,6 +464,7 @@ export interface RootRouteChildren {
   ZasadyOchranyOsobnichUdajuRoute: typeof ZasadyOchranyOsobnichUdajuRoute
   AuthorSplatRoute: typeof AuthorSplatRoute
   CategorySplatRoute: typeof CategorySplatRoute
+  NavodyGoogleTagManagerRoute: typeof NavodyGoogleTagManagerRoute
   NavodyJakNasdiletMetaBusinessManagerRoute: typeof NavodyJakNasdiletMetaBusinessManagerRoute
   NavodyJakNasdiletPristupGoogleAdsRoute: typeof NavodyJakNasdiletPristupGoogleAdsRoute
   NavodyJakNasdiletPristupGoogleMerchantCenterRoute: typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
@@ -600,6 +613,13 @@ declare module '@tanstack/react-router' {
       path: '/navody'
       fullPath: '/navody/'
       preLoaderRoute: typeof NavodyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/navody/google-tag-manager': {
+      id: '/navody/google-tag-manager'
+      path: '/navody/google-tag-manager'
+      fullPath: '/navody/google-tag-manager'
+      preLoaderRoute: typeof NavodyGoogleTagManagerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/navody/jak-nasdilet-meta-business-manager': {
@@ -774,6 +794,7 @@ const rootRouteChildren: RootRouteChildren = {
   ZasadyOchranyOsobnichUdajuRoute: ZasadyOchranyOsobnichUdajuRoute,
   AuthorSplatRoute: AuthorSplatRoute,
   CategorySplatRoute: CategorySplatRoute,
+  NavodyGoogleTagManagerRoute: NavodyGoogleTagManagerRoute,
   NavodyJakNasdiletMetaBusinessManagerRoute:
     NavodyJakNasdiletMetaBusinessManagerRoute,
   NavodyJakNasdiletPristupGoogleAdsRoute:

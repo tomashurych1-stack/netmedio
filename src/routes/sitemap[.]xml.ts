@@ -79,6 +79,11 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.6",
           },
           {
+            path: "/navody/google-tag-manager",
+            changefreq: "yearly",
+            priority: "0.6",
+          },
+          {
             path: "/zasady-ochrany-osobnich-udaju",
             changefreq: "yearly",
             priority: "0.4",

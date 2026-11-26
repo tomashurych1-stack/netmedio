@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Tags } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { OG_IMAGE, imageMeta } from "@/lib/seo";
@@ -36,6 +36,18 @@ export const guideCategories = [
         description:
           "Udělení přístupu ke službě GA4 na úrovni property, doporučená role Editor.",
         to: "/navody/jak-pridat-pristup-google-analytics-4",
+      },
+    ],
+  },
+  {
+    name: "Google Tag Manager",
+    guides: [
+      {
+        title: "Jak nasdílet přístup do Google Tag Manageru",
+        description:
+          "Přidejte nás do svého Google Tag Manageru a umožněte nám nastavení konverzního měření, analytiky a marketingových značek.",
+        to: "/navody/google-tag-manager",
+        icon: "gtm",
       },
     ],
   },
@@ -121,6 +133,11 @@ function NavodyIndex() {
                       to={g.to}
                       className="group rounded-2xl border border-border bg-card p-6 hover:border-primary/40 transition-colors"
                     >
+                      {"icon" in g && g.icon === "gtm" && (
+                        <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+                          <Tags className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                      )}
                       <h3 className="text-lg font-semibold leading-snug mb-2 flex items-start gap-2">
                         <span>{g.title}</span>
                         <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
