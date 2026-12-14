@@ -45,7 +45,7 @@ export function trackLead(formName: string) {
 }
 
 /** Odchozí klik na specializovaný oborový projekt. */
-export function trackIndustryProjectClick(industry: "healthcare" | "gastronomy", destinationUrl: string) {
+export function trackIndustryProjectClick(industry: string, destinationUrl: string) {
   const sourcePage = typeof window !== "undefined" ? window.location.pathname : "";
   pushOnce(`industry_project_click:${destinationUrl}`, {
     event: "industry_project_click",

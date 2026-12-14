@@ -34,6 +34,10 @@ import { Route as NavodyJakNasdiletMetaBusinessManagerRouteImport } from './rout
 import { Route as NavodyJakNasdiletPristupGoogleAdsRouteImport } from './routes/navody.jak-nasdilet-pristup-google-ads'
 import { Route as NavodyJakNasdiletPristupGoogleMerchantCenterRouteImport } from './routes/navody.jak-nasdilet-pristup-google-merchant-center'
 import { Route as NavodyJakPridatPristupGoogleAnalytics4RouteImport } from './routes/navody.jak-pridat-pristup-google-analytics-4'
+import { Route as OboryAutoskolyRouteImport } from './routes/obory.autoskoly'
+import { Route as OboryBydleniAInterieryRouteImport } from './routes/obory.bydleni-a-interiery'
+import { Route as OboryEShopyRouteImport } from './routes/obory.e-shopy'
+import { Route as OboryLokalniSluzbyRouteImport } from './routes/obory.lokalni-sluzby'
 import { Route as OboryRestauraceRouteImport } from './routes/obory.restaurace'
 import { Route as OboryZdravotnictviRouteImport } from './routes/obory.zdravotnictvi'
 import { Route as SluzbyIndexRouteImport } from './routes/sluzby.index'
@@ -178,6 +182,26 @@ const NavodyJakPridatPristupGoogleAnalytics4Route =
     path: '/navody/jak-pridat-pristup-google-analytics-4',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OboryAutoskolyRoute = OboryAutoskolyRouteImport.update({
+  id: '/obory/autoskoly',
+  path: '/obory/autoskoly',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OboryBydleniAInterieryRoute = OboryBydleniAInterieryRouteImport.update({
+  id: '/obory/bydleni-a-interiery',
+  path: '/obory/bydleni-a-interiery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OboryEShopyRoute = OboryEShopyRouteImport.update({
+  id: '/obory/e-shopy',
+  path: '/obory/e-shopy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OboryLokalniSluzbyRoute = OboryLokalniSluzbyRouteImport.update({
+  id: '/obory/lokalni-sluzby',
+  path: '/obory/lokalni-sluzby',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OboryRestauraceRoute = OboryRestauraceRouteImport.update({
   id: '/obory/restaurace',
   path: '/obory/restaurace',
@@ -264,6 +288,10 @@ export interface FileRoutesByFullPath {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/autoskoly': typeof OboryAutoskolyRoute
+  '/obory/bydleni-a-interiery': typeof OboryBydleniAInterieryRoute
+  '/obory/e-shopy': typeof OboryEShopyRoute
+  '/obory/lokalni-sluzby': typeof OboryLokalniSluzbyRoute
   '/obory/restaurace': typeof OboryRestauraceRoute
   '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
@@ -300,6 +328,10 @@ export interface FileRoutesByTo {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/autoskoly': typeof OboryAutoskolyRoute
+  '/obory/bydleni-a-interiery': typeof OboryBydleniAInterieryRoute
+  '/obory/e-shopy': typeof OboryEShopyRoute
+  '/obory/lokalni-sluzby': typeof OboryLokalniSluzbyRoute
   '/obory/restaurace': typeof OboryRestauraceRoute
   '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
@@ -340,6 +372,10 @@ export interface FileRoutesById {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/autoskoly': typeof OboryAutoskolyRoute
+  '/obory/bydleni-a-interiery': typeof OboryBydleniAInterieryRoute
+  '/obory/e-shopy': typeof OboryEShopyRoute
+  '/obory/lokalni-sluzby': typeof OboryLokalniSluzbyRoute
   '/obory/restaurace': typeof OboryRestauraceRoute
   '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
@@ -381,6 +417,10 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/autoskoly'
+    | '/obory/bydleni-a-interiery'
+    | '/obory/e-shopy'
+    | '/obory/lokalni-sluzby'
     | '/obory/restaurace'
     | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
@@ -417,6 +457,10 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/autoskoly'
+    | '/obory/bydleni-a-interiery'
+    | '/obory/e-shopy'
+    | '/obory/lokalni-sluzby'
     | '/obory/restaurace'
     | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
@@ -456,6 +500,10 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/autoskoly'
+    | '/obory/bydleni-a-interiery'
+    | '/obory/e-shopy'
+    | '/obory/lokalni-sluzby'
     | '/obory/restaurace'
     | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
@@ -493,6 +541,10 @@ export interface RootRouteChildren {
   NavodyJakNasdiletPristupGoogleAdsRoute: typeof NavodyJakNasdiletPristupGoogleAdsRoute
   NavodyJakNasdiletPristupGoogleMerchantCenterRoute: typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   NavodyJakPridatPristupGoogleAnalytics4Route: typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  OboryAutoskolyRoute: typeof OboryAutoskolyRoute
+  OboryBydleniAInterieryRoute: typeof OboryBydleniAInterieryRoute
+  OboryEShopyRoute: typeof OboryEShopyRoute
+  OboryLokalniSluzbyRoute: typeof OboryLokalniSluzbyRoute
   OboryRestauraceRoute: typeof OboryRestauraceRoute
   OboryZdravotnictviRoute: typeof OboryZdravotnictviRoute
   NavodyIndexRoute: typeof NavodyIndexRoute
@@ -676,6 +728,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavodyJakPridatPristupGoogleAnalytics4RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/obory/autoskoly': {
+      id: '/obory/autoskoly'
+      path: '/obory/autoskoly'
+      fullPath: '/obory/autoskoly'
+      preLoaderRoute: typeof OboryAutoskolyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obory/bydleni-a-interiery': {
+      id: '/obory/bydleni-a-interiery'
+      path: '/obory/bydleni-a-interiery'
+      fullPath: '/obory/bydleni-a-interiery'
+      preLoaderRoute: typeof OboryBydleniAInterieryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obory/e-shopy': {
+      id: '/obory/e-shopy'
+      path: '/obory/e-shopy'
+      fullPath: '/obory/e-shopy'
+      preLoaderRoute: typeof OboryEShopyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obory/lokalni-sluzby': {
+      id: '/obory/lokalni-sluzby'
+      path: '/obory/lokalni-sluzby'
+      fullPath: '/obory/lokalni-sluzby'
+      preLoaderRoute: typeof OboryLokalniSluzbyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/obory/restaurace': {
       id: '/obory/restaurace'
       path: '/obory/restaurace'
@@ -843,6 +923,10 @@ const rootRouteChildren: RootRouteChildren = {
     NavodyJakNasdiletPristupGoogleMerchantCenterRoute,
   NavodyJakPridatPristupGoogleAnalytics4Route:
     NavodyJakPridatPristupGoogleAnalytics4Route,
+  OboryAutoskolyRoute: OboryAutoskolyRoute,
+  OboryBydleniAInterieryRoute: OboryBydleniAInterieryRoute,
+  OboryEShopyRoute: OboryEShopyRoute,
+  OboryLokalniSluzbyRoute: OboryLokalniSluzbyRoute,
   OboryRestauraceRoute: OboryRestauraceRoute,
   OboryZdravotnictviRoute: OboryZdravotnictviRoute,
   NavodyIndexRoute: NavodyIndexRoute,

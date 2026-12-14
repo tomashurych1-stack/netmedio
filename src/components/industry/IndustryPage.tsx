@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Check, ExternalLink, Quote } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
@@ -80,7 +80,7 @@ function Head({ eyebrow, title, intro }: { eyebrow: string; title: string; intro
   );
 }
 
-export default function IndustryPage({ ind, experience }: { ind: Industry; experience: ReactNode }) {
+export default function IndustryPage({ ind, experience }: { ind: Industry; experience?: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -174,24 +174,64 @@ export default function IndustryPage({ ind, experience }: { ind: Industry; exper
             </div>
           </section>
 
+          {ind.examples && (
+            <section className="section-padding pt-0">
+              <div className="max-w-5xl mx-auto">
+                <Head eyebrow="Z praxe" title="Příklady marketingového využití" intro="Ukázky postupů, které v oboru běžně navrhujeme. Konkrétní řešení vždy stavíme podle vaší situace." />
+                <div className="grid md:grid-cols-2 gap-4">
+                  {ind.examples.map((e) => (
+                    <div key={e.title} className="rounded-2xl border border-border bg-card p-6">
+                      <h3 className="font-semibold mb-2">{e.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{e.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {ind.references && ind.references.length > 0 && (
+            <section className="section-padding pt-0">
+              <div className="max-w-5xl mx-auto">
+                <Head eyebrow="Reference" title="Spolupracujeme s firmami z oboru" />
+                <div className="grid md:grid-cols-2 gap-4">
+                  {ind.references.map((r) => (
+                    <figure key={r.name} className="rounded-2xl border border-border bg-card p-6">
+                      <p className="font-semibold">{r.name}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{r.desc}</p>
+                      {r.quote && (
+                        <blockquote className="mt-4 text-sm text-foreground/90 leading-relaxed flex gap-3">
+                          <Quote className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                          <span>„{r.quote}“{r.author && <span className="block text-muted-foreground mt-2">— {r.author}</span>}</span>
+                        </blockquote>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {ind.project && (
           <section className="section-padding pt-0">
             <div className="max-w-5xl mx-auto border-y border-border py-8 md:py-10 grid md:grid-cols-[1fr_auto] gap-6 md:items-center">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-primary mb-3">Specializovaný projekt Netmedio</p>
-                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">{ind.project.title}</h2>
-                <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">{ind.project.text}</p>
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">{ind.project!.title}</h2>
+                <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">{ind.project!.text}</p>
               </div>
               <a
-                href={ind.project.url}
+                href={ind.project!.url}
                 target="_blank"
                 rel="noopener"
-                onClick={() => trackIndustryProjectClick(ind.trackingId, ind.project.url)}
+                onClick={() => trackIndustryProjectClick(ind.trackingId, ind.project!.url)}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm text-foreground hover:border-primary/40 transition-colors shrink-0"
               >
-                {ind.project.cta} <ExternalLink className="w-4 h-4" />
+                {ind.project!.cta} <ExternalLink className="w-4 h-4" />
               </a>
             </div>
           </section>
+          )}
 
           <section className="section-padding pt-0">
             <div className="max-w-3xl mx-auto">

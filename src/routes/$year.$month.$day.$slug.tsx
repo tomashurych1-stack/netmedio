@@ -178,6 +178,12 @@ function LegacyArticlePage() {
                 ))}
               </div>
 
+              {post.path === "/2021/06/10/stejny-produkt-ruzna-cena" && (
+                <div className="mt-12">
+                  <IndustryInlineLink industry="eshopy" text="Jak pomáháme e-shopům s marketingem, najdete na stránce" />
+                </div>
+              )}
+
               {post.path === "/2022/08/01/jak-propagovat-restauraci" && (
                 <div className="mt-12">
                   <IndustryInlineLink industry="restaurace" text="Jak s propagací restaurací pomáháme, najdete na stránce" />
