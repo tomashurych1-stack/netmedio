@@ -57,6 +57,8 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly",
             priority: "0.8",
           })),
+          { path: "/obory/zdravotnictvi", changefreq: "monthly", priority: "0.8" },
+          { path: "/obory/restaurace", changefreq: "monthly", priority: "0.8" },
           { path: "/navody", changefreq: "monthly", priority: "0.7" },
           {
             path: "/navody/jak-pridat-pristup-google-analytics-4",

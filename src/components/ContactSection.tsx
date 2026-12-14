@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
 import { FORMSPREE_ENDPOINT, isFormspreeConfigured } from "@/lib/formspree";
 import { trackEmailClick, trackLead, trackPhoneClick } from "@/lib/gtm";
 
-export default function ContactSection() {
+export default function ContactSection({ industry }: { industry?: string } = {}) {
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -75,6 +75,7 @@ export default function ContactSection() {
         </div>
 
         <form onSubmit={onSubmit} className="rounded-2xl border border-[var(--contact-card-border)] bg-[var(--contact-card)] p-6 md:p-8 space-y-5 shadow-2xl shadow-background/20 text-[var(--contact-foreground)]">
+          {industry && <input type="hidden" name="obor" value={industry} />}
           <div>
             <label className="text-xs uppercase tracking-wider text-[var(--contact-muted)] font-medium">Jméno</label>
             <input

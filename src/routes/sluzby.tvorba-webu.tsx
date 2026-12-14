@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import IndustryLinks from "@/components/industry/IndustryLinks";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -633,6 +634,8 @@ function WebDevMicrosite() {
           </Link>
         </div>
       </section>
+
+      <IndustryLinks service="tvorba-webu" />
 
       {/* FAQ */}
       <section className="section-padding pt-0">

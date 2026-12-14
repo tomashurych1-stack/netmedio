@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import IndustryLinks from "@/components/industry/IndustryLinks";
 import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { getServiceBySlug, services, pricingNote } from "@/data/services";
 import { cases } from "@/data/cases";
@@ -476,6 +477,8 @@ function ServiceDetail() {
           <p className="text-xs text-muted-foreground mt-4 max-w-2xl">{service.pricingNote ?? pricingNote}</p>
         </div>
       </section>
+
+      <IndustryLinks service={service.slug} />
 
       {/* FAQ */}
       <section id="faq" className="section-padding pt-0">

@@ -34,6 +34,8 @@ import { Route as NavodyJakNasdiletMetaBusinessManagerRouteImport } from './rout
 import { Route as NavodyJakNasdiletPristupGoogleAdsRouteImport } from './routes/navody.jak-nasdilet-pristup-google-ads'
 import { Route as NavodyJakNasdiletPristupGoogleMerchantCenterRouteImport } from './routes/navody.jak-nasdilet-pristup-google-merchant-center'
 import { Route as NavodyJakPridatPristupGoogleAnalytics4RouteImport } from './routes/navody.jak-pridat-pristup-google-analytics-4'
+import { Route as OboryRestauraceRouteImport } from './routes/obory.restaurace'
+import { Route as OboryZdravotnictviRouteImport } from './routes/obory.zdravotnictvi'
 import { Route as SluzbyIndexRouteImport } from './routes/sluzby.index'
 import { Route as SluzbySlugRouteImport } from './routes/sluzby.$slug'
 import { Route as SluzbyGoogleAdsRouteImport } from './routes/sluzby.google-ads'
@@ -176,6 +178,16 @@ const NavodyJakPridatPristupGoogleAnalytics4Route =
     path: '/navody/jak-pridat-pristup-google-analytics-4',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OboryRestauraceRoute = OboryRestauraceRouteImport.update({
+  id: '/obory/restaurace',
+  path: '/obory/restaurace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OboryZdravotnictviRoute = OboryZdravotnictviRouteImport.update({
+  id: '/obory/zdravotnictvi',
+  path: '/obory/zdravotnictvi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SluzbyIndexRoute = SluzbyIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -252,6 +264,8 @@ export interface FileRoutesByFullPath {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/restaurace': typeof OboryRestauraceRoute
+  '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
   '/sluzby/google-ads': typeof SluzbyGoogleAdsRoute
   '/sluzby/meta-ads': typeof SluzbyMetaAdsRoute
@@ -286,6 +300,8 @@ export interface FileRoutesByTo {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/restaurace': typeof OboryRestauraceRoute
+  '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
   '/sluzby/google-ads': typeof SluzbyGoogleAdsRoute
   '/sluzby/meta-ads': typeof SluzbyMetaAdsRoute
@@ -324,6 +340,8 @@ export interface FileRoutesById {
   '/navody/jak-nasdilet-pristup-google-ads': typeof NavodyJakNasdiletPristupGoogleAdsRoute
   '/navody/jak-nasdilet-pristup-google-merchant-center': typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   '/navody/jak-pridat-pristup-google-analytics-4': typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  '/obory/restaurace': typeof OboryRestauraceRoute
+  '/obory/zdravotnictvi': typeof OboryZdravotnictviRoute
   '/sluzby/$slug': typeof SluzbySlugRoute
   '/sluzby/google-ads': typeof SluzbyGoogleAdsRoute
   '/sluzby/meta-ads': typeof SluzbyMetaAdsRoute
@@ -363,6 +381,8 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/restaurace'
+    | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
     | '/sluzby/google-ads'
     | '/sluzby/meta-ads'
@@ -397,6 +417,8 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/restaurace'
+    | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
     | '/sluzby/google-ads'
     | '/sluzby/meta-ads'
@@ -434,6 +456,8 @@ export interface FileRouteTypes {
     | '/navody/jak-nasdilet-pristup-google-ads'
     | '/navody/jak-nasdilet-pristup-google-merchant-center'
     | '/navody/jak-pridat-pristup-google-analytics-4'
+    | '/obory/restaurace'
+    | '/obory/zdravotnictvi'
     | '/sluzby/$slug'
     | '/sluzby/google-ads'
     | '/sluzby/meta-ads'
@@ -469,6 +493,8 @@ export interface RootRouteChildren {
   NavodyJakNasdiletPristupGoogleAdsRoute: typeof NavodyJakNasdiletPristupGoogleAdsRoute
   NavodyJakNasdiletPristupGoogleMerchantCenterRoute: typeof NavodyJakNasdiletPristupGoogleMerchantCenterRoute
   NavodyJakPridatPristupGoogleAnalytics4Route: typeof NavodyJakPridatPristupGoogleAnalytics4Route
+  OboryRestauraceRoute: typeof OboryRestauraceRoute
+  OboryZdravotnictviRoute: typeof OboryZdravotnictviRoute
   NavodyIndexRoute: typeof NavodyIndexRoute
   YearMonthDaySlugRoute: typeof YearMonthDaySlugRoute
 }
@@ -650,6 +676,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavodyJakPridatPristupGoogleAnalytics4RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/obory/restaurace': {
+      id: '/obory/restaurace'
+      path: '/obory/restaurace'
+      fullPath: '/obory/restaurace'
+      preLoaderRoute: typeof OboryRestauraceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obory/zdravotnictvi': {
+      id: '/obory/zdravotnictvi'
+      path: '/obory/zdravotnictvi'
+      fullPath: '/obory/zdravotnictvi'
+      preLoaderRoute: typeof OboryZdravotnictviRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sluzby/': {
       id: '/sluzby/'
       path: '/'
@@ -803,6 +843,8 @@ const rootRouteChildren: RootRouteChildren = {
     NavodyJakNasdiletPristupGoogleMerchantCenterRoute,
   NavodyJakPridatPristupGoogleAnalytics4Route:
     NavodyJakPridatPristupGoogleAnalytics4Route,
+  OboryRestauraceRoute: OboryRestauraceRoute,
+  OboryZdravotnictviRoute: OboryZdravotnictviRoute,
   NavodyIndexRoute: NavodyIndexRoute,
   YearMonthDaySlugRoute: YearMonthDaySlugRoute,
 }

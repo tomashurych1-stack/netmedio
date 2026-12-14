@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import IndustryLinks from "@/components/industry/IndustryLinks";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -783,6 +784,8 @@ function PpcMicrosite() {
           <PrimaryCta>Probrat současné kampaně</PrimaryCta>
         </div>
       </section>
+
+      <IndustryLinks service="vykonnostni-reklama" />
 
       {/* 14. FAQ */}
       <section className="section-padding pt-0">

@@ -43,3 +43,14 @@ export function trackEmailClick(value: string) {
 export function trackLead(formName: string) {
   pushOnce(`generate_lead:${formName}`, { event: "generate_lead", form_name: formName }, 3000);
 }
+
+/** Odchozí klik na specializovaný oborový projekt. */
+export function trackIndustryProjectClick(industry: "healthcare" | "gastronomy", destinationUrl: string) {
+  const sourcePage = typeof window !== "undefined" ? window.location.pathname : "";
+  pushOnce(`industry_project_click:${destinationUrl}`, {
+    event: "industry_project_click",
+    industry,
+    destination_url: destinationUrl,
+    source_page: sourcePage,
+  });
+}

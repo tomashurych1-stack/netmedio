@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Clock, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LegacyBlocks from "@/components/LegacyBlocks";
+import { IndustryInlineLink } from "@/components/industry/IndustryLinks";
 import { getLegacyPost, legacyPosts, type LegacyPost } from "@/data/legacy-posts";
 import { author } from "@/data/posts";
 import { getServiceBySlug } from "@/data/services";
@@ -176,6 +177,12 @@ function LegacyArticlePage() {
                   </section>
                 ))}
               </div>
+
+              {post.path === "/2022/08/01/jak-propagovat-restauraci" && (
+                <div className="mt-12">
+                  <IndustryInlineLink industry="restaurace" text="Jak s propagací restaurací pomáháme, najdete na stránce" />
+                </div>
+              )}
 
               {services.length > 0 && (
                 <div className="mt-16 rounded-2xl border border-border bg-card p-8">

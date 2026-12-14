@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import LegacyBlocks from "@/components/LegacyBlocks";
 import type { LegacyCase } from "@/data/legacy-cases";
 import { getServiceBySlug } from "@/data/services";
+import { IndustryInlineLink } from "@/components/industry/IndustryLinks";
 
 export default function LegacyCasePage({ item }: { item: LegacyCase }) {
   const services = item.relatedServices
@@ -75,6 +76,10 @@ export default function LegacyCasePage({ item }: { item: LegacyCase }) {
                   <LegacyBlocks blocks={s.blocks} />
                 </section>
               ))}
+
+              {(item.slug === "mediestetik" || item.slug === "nemocnice-melnik") && (
+                <IndustryInlineLink industry="zdravotnictvi" text="Zkušenosti ze zdravotnictví shrnujeme na stránce" />
+              )}
 
               {services.length > 0 && (
                 <div className="rounded-2xl border border-border bg-card p-8">

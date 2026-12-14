@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import IndustryLinks from "@/components/industry/IndustryLinks";
 import { ArrowUpRight, Check, Globe } from "lucide-react";
 import type { PpcPlatform } from "@/data/ppc-platforms";
 import { SITE } from "@/lib/seo";
@@ -252,6 +253,8 @@ export default function PlatformServicePage({ p }: { p: PpcPlatform }) {
           </div>
         </div>
       </section>
+
+      <IndustryLinks service={p.slug} />
 
       {/* FAQ */}
       <section className="section-padding pt-0">
