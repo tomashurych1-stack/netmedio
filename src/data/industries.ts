@@ -439,6 +439,8 @@ export const industryLinksByService: Record<string, { heading: string; items: In
       { industry: "zdravotnictvi", title: "PPC reklama pro zdravotnictví", desc: "Marketing klinik a ordinací se znalostí specifických reklamních omezení." },
       { industry: "restaurace", title: "PPC reklama pro restaurace", desc: "Získávání nových hostů, rezervací a podpora návštěvnosti gastronomických podniků." },
       { industry: "bydleni", title: "PPC pro bydlení a interiéry", desc: "Lokální kampaně a poptávky na žaluzie, záclony a nábytek." },
+      { industry: "autoskoly", title: "PPC pro autoškoly", desc: "Lokální kampaně pro nové žáky a jednotlivé kurzy." },
+      { industry: "lokalniSluzby", title: "PPC pro lokální služby", desc: "Poptávky a rezervace pro salony, řemeslníky a služby v okolí." },
     ],
   },
   "google-ads": {
